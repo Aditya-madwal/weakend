@@ -41,7 +41,8 @@ export default function ExplorerLayout({ children }) {
           </nav>
           <div className="mt-auto rounded-xl border border-line bg-white/50 p-3 text-[12px] leading-relaxed text-muted">
             <p className="flex items-center gap-1.5 font-medium text-ink-2">
-              <Clock className="size-3.5" /> {subjects.reduce((n, s) => n + s.topics.reduce((m, t) => m + (t.readingTime || 0), 0), 0)} min of notes
+              <Clock className="size-3.5" /> {subjects.reduce((n, s) => n + s.topics.reduce((m, t) => m + (t.readingTime || 0), 0), 0)} min of notes ·{' '}
+            {subjects.reduce((n, s) => n + s.topics.reduce((m, t) => m + (t.items?.length || 0), 0), 0)} questions
             </p>
             <p className="mt-1">Notes are written and maintained by AI agents, straight in code.</p>
           </div>

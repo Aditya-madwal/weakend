@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { ArrowLeft, CornerDownLeft, FileText, Hash, Loader2, Search, SearchX } from 'lucide-react'
+import { ArrowLeft, CornerDownLeft, FileCode2, FileText, Hash, Loader2, Search, SearchX } from 'lucide-react'
+import Difficulty from '../dsa/Difficulty'
 import FolderIcon from '../folders/FolderIcon'
 import { allTopics, topicPath } from '@/content/registry'
 import { buildContentIndex, isContentIndexed, search, tokenize } from '@/lib/search'
@@ -124,9 +125,9 @@ function Results({ query, results, indexed, active, setActive, onPick }) {
         </Group>
       )}
       {results.topics.length > 0 && (
-        <Group label="Topics">
+        <Group label="Topics &amp; questions">
           {results.topics.map((r) => {
-            const Icon = r.topic.icon || FileText
+            const Icon = r.page.icon || (r.page.difficulty ? FileCode2 : FileText)
             return row(
               r,
               <>
@@ -135,10 +136,13 @@ function Results({ query, results, indexed, active, setActive, onPick }) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline gap-2">
-                    <span className="truncate text-[14px] font-medium text-ink"><Highlight text={r.topic.title} terms={terms} /></span>
-                    <span className="shrink-0 text-[11.5px] text-faint">{r.subject.title}</span>
+                    <span className="truncate text-[14px] font-medium text-ink"><Highlight text={r.page.title} terms={terms} /></span>
+                    <span className="shrink-0 text-[11.5px] text-faint">{r.context}</span>
+                    {r.page.difficulty && <Difficulty level={r.page.difficulty} size="xs" />}
                   </span>
-                  <span className="line-clamp-1 text-[12.5px] text-muted"><Highlight text={r.topic.description} terms={terms} /></span>
+                  <span className="line-clamp-1 text-[12.5px] text-muted">
+                    <Highlight text={r.page.description || (r.page.tags || []).join(' · ')} terms={terms} />
+                  </span>
                 </span>
               </>,
             )
@@ -158,7 +162,7 @@ function Results({ query, results, indexed, active, setActive, onPick }) {
                   <span className="flex items-baseline gap-1.5 text-[13.5px]">
                     <span className="truncate font-medium text-ink"><Highlight text={r.sectionTitle} terms={terms} /></span>
                   </span>
-                  <span className="block truncate text-[11.5px] text-faint">{r.subject.title} › {r.topic.title}</span>
+                  <span className="block truncate text-[11.5px] text-faint">{r.context} › {r.title}</span>
                   <span className="mt-0.5 line-clamp-2 text-[12.5px] leading-relaxed text-muted"><Highlight text={r.snippet} terms={terms} /></span>
                 </span>
               </>,

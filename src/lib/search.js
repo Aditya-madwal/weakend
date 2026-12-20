@@ -7,7 +7,7 @@
  *   can deep-link to the matching section.
  */
 import { createElement } from 'react'
-import { subjects, allTopics, topicPath, subjectPath } from '@/content/registry'
+import { subjects, allTopics, allDocs, topicPath, subjectPath } from '@/content/registry'
 import { TopicProvider } from '@/components/notes/TopicContext'
 
 export const normalize = (s) =>
@@ -31,11 +31,11 @@ export function buildContentIndex() {
     const parser = new DOMParser()
     const entries = []
     await Promise.all(
-      allTopics().map(async ({ subject, topic }) => {
+      allDocs().map(async ({ subject, topic, item, doc: page, path, key }) => {
         try {
-          const mod = await topic.load()
+          const mod = await page.load()
           const html = renderToStaticMarkup(
-            createElement(TopicProvider, { subject, topic }, createElement(mod.default)),
+            createElement(TopicProvider, { subject, topic: page, mediaFolder: key }, createElement(mod.default)),
           )
           const doc = parser.parseFromString(`<main>${html}</main>`, 'text/html')
           doc.querySelectorAll('svg, button, [hidden], [data-noindex]').forEach((n) => n.remove())
@@ -63,7 +63,9 @@ export function buildContentIndex() {
             if (!text && !s.id) continue
             entries.push({
               subject,
-              topic,
+              title: page.title,
+              context: item ? `${subject.title} › ${topic.title}` : subject.title,
+              path,
               sectionId: s.id,
               sectionTitle: s.title,
               text,
@@ -109,21 +111,32 @@ export function search(query) {
     .filter((s) => every(normalize(`${s.title} ${s.description}`)))
     .map((s) => ({ kind: 'folder', subject: s, to: subjectPath(s.slug) }))
 
-  const topics = allTopics()
-    .map(({ subject, topic }) => {
-      const title = normalize(topic.title)
-      const desc = normalize(topic.description)
-      const tags = normalize((topic.tags || []).join(' '))
-      const hay = `${title} ${desc} ${tags} ${normalize(subject.title)}`
-      if (!every(hay)) return null
-      let score = 0
-      for (const t of terms) {
-        if (title.startsWith(t)) score += 60
-        else if (title.includes(t)) score += 40
-        if (tags.includes(t)) score += 20
-        if (desc.includes(t)) score += 10
-      }
-      return { kind: 'topic', subject, topic, score, to: topicPath(subject.slug, topic.slug) }
+  const score = (title, desc, tags) => {
+    let n = 0
+    for (const t of terms) {
+      if (title.startsWith(t)) n += 60
+      else if (title.includes(t)) n += 40
+      if (tags.includes(t)) n += 20
+      if (desc.includes(t)) n += 10
+    }
+    return n
+  }
+  const pages = allTopics().flatMap(({ subject, topic }) => [
+    { subject, page: topic, context: subject.title, to: topicPath(subject.slug, topic.slug) },
+    ...(topic.items || []).map((item) => ({
+      subject,
+      page: item,
+      context: `${subject.title} › ${topic.title}`,
+      to: `${topicPath(subject.slug, topic.slug)}/${item.slug}`,
+    })),
+  ])
+  const topics = pages
+    .map((p) => {
+      const title = normalize(p.page.title)
+      const desc = normalize(p.page.description || p.page.difficulty)
+      const tags = normalize((p.page.tags || []).join(' '))
+      if (!every(`${title} ${desc} ${tags} ${normalize(p.context)}`)) return null
+      return { kind: 'topic', subject: p.subject, page: p.page, context: p.context, score: score(title, desc, tags), to: p.to }
     })
     .filter(Boolean)
     .sort((a, b) => b.score - a.score)
@@ -144,16 +157,17 @@ export function search(query) {
       })
       .sort((a, b) => b.score - a.score)
     for (const e of scored) {
-      const key = `${e.subject.slug}/${e.topic.slug}`
+      const key = e.path
       perTopic[key] = (perTopic[key] || 0) + 1
       if (perTopic[key] > 3) continue
       sections.push({
         kind: 'section',
         subject: e.subject,
-        topic: e.topic,
+        title: e.title,
+        context: e.context,
         sectionTitle: e.sectionTitle,
         snippet: snippet(e.text || e.sectionTitle, terms),
-        to: `${topicPath(e.subject.slug, e.topic.slug)}${e.sectionId ? `#${e.sectionId}` : ''}`,
+        to: `${e.path}${e.sectionId ? `#${e.sectionId}` : ''}`,
       })
       if (sections.length >= 8) break
     }

@@ -5,12 +5,13 @@
  * repository (so notes can reference them and they get committed with the
  * code), the Vite dev server exposes a tiny local endpoint:
  *
- *   POST   /__weakend/media   { subject, topic, filename, data(base64), meta }
- *   PATCH  /__weakend/media   { subject, topic, file, meta }
- *   DELETE /__weakend/media   { subject, topic, file }
+ *   POST   /__weakend/media   { folder, filename, data(base64), meta }
+ *   PATCH  /__weakend/media   { folder, file, meta }
+ *   DELETE /__weakend/media   { folder, file }
  *
- * Files land in   src/assets/notes/<subject>/<topic>/<file>
- * Metadata lives  src/assets/notes/<subject>/<topic>/media.json
+ * `folder` is "<subject>/<topic>" or "<subject>/<topic>/<item>".
+ * Files land in   src/assets/notes/<folder>/<file>
+ * Metadata lives  src/assets/notes/<folder>/media.json
  *
  * Nothing here ships in the production build (`apply: 'serve'`).
  */
@@ -107,11 +108,11 @@ export default function notesMedia() {
       server.middlewares.use(ROUTE, async (req, res) => {
         try {
           const body = await readBody(req)
-          const { subject, topic } = body
-          if (!SLUG.test(subject || '') || !SLUG.test(topic || '')) {
-            return send(res, 400, { error: 'Invalid subject or topic.' })
+          const parts = String(body.folder || '').split('/')
+          if (parts.length < 2 || parts.length > 3 || !parts.every((p) => SLUG.test(p))) {
+            return send(res, 400, { error: 'Invalid media folder.' })
           }
-          const dir = path.join(root, 'src', 'assets', 'notes', subject, topic)
+          const dir = path.join(root, 'src', 'assets', 'notes', ...parts)
 
           if (req.method === 'POST') {
             const { base, ext } = safeFilename(body.filename || '')

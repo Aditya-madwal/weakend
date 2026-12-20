@@ -57,6 +57,39 @@ vite-plugins/notes-media.js   ← dev-only endpoint the uploader writes through
 Routing, folders, the table of contents and search all pick the topic up automatically.
 Media folder for the topic: `src/assets/notes/<subject>/<slug>/`.
 
+## Collection topics (DSA questions)
+
+A topic with `items` instead of `load` is a **collection**: its page is a folder of questions with progress,
+filters (All / Not done / Done) and grid/list views. Example: `src/content/dsa/topics/two-pointers.js`.
+
+```js
+{
+  slug, title, description, icon,
+  items: [{
+    slug: 'two-sum',                 // URL: /dsa/<topic>/<slug>  (use the LeetCode slug)
+    title: 'Two Sum',
+    difficulty: 'Easy',              // Easy | Medium | Hard
+    done: true,                      // default status; the user's toggles live in localStorage (src/lib/progress.js)
+    leetcode: 'https://leetcode.com/problems/two-sum/',
+    tags: ['hash map'],
+    load: () => import('../questions/<topic>/TwoSum.jsx'),
+  }],
+}
+```
+
+Question pages follow `src/content/dsa/questions/arrays-and-hashing/TwoSum.jsx`:
+Lead → Problem → Examples → Brute force (Mermaid + code + complexity) → Optimal (Intuition, Algorithm flowchart,
+Dry run, Code) → Comparison table → KeyTakeaways → References (LeetCode link). Solutions are Python `class Solution`
+and must pass the examples. Extra components for questions:
+
+| Component | Use |
+| --- | --- |
+| `<Example n input output>explanation</Example>` | One test case. |
+| `<Complexity time space note?>` | Time/space chips under a solution. |
+| `<ArrayTrace steps={[{array, pointers, window, highlight, found, dim, state, note}]} caption? showIndex?>` | Step-by-step dry run over an array or string. |
+
+Media folder for a question: `src/assets/notes/dsa/<topic>/<question>/`.
+
 ## Writing notes — components
 
 Import from `@/components/notes`. Plain semantic HTML (`p`, `ul`, `ol`, `strong`, `em`, `code`, `a`) is styled automatically.

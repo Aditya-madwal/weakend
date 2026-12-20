@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import Home from './pages/Home'
 import SubjectExplorer from './pages/SubjectExplorer'
 import TopicViewer from './pages/TopicViewer'
+import ItemViewer from './pages/ItemViewer'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -10,6 +11,7 @@ export default function App() {
       <Route path="/" element={<Home />} />
       <Route path="/:subjectSlug" element={<SubjectExplorer />} />
       <Route path="/:subjectSlug/:topicSlug" element={<TopicViewer />} />
+      <Route path="/:subjectSlug/:topicSlug/:itemSlug" element={<ItemViewer />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )

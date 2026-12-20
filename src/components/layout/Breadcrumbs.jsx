@@ -1,17 +1,19 @@
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
-import { getSubject, getTopic, subjectPath } from '@/content/registry'
+import { getItem, getSubject, getTopic, subjectPath, topicPath } from '@/content/registry'
 import FolderIcon from '../folders/FolderIcon'
 
 export default function Breadcrumbs() {
   const { pathname } = useLocation()
-  const [subjectSlug, topicSlug] = pathname.split('/').filter(Boolean)
+  const [subjectSlug, topicSlug, itemSlug] = pathname.split('/').filter(Boolean)
   const subject = subjectSlug ? getSubject(subjectSlug) : null
   const topic = subject && topicSlug ? getTopic(subjectSlug, topicSlug)?.topic : null
+  const item = topic && itemSlug ? getItem(subjectSlug, topicSlug, itemSlug)?.item : null
 
   const crumbs = [{ label: 'Library', to: '/' }]
   if (subject) crumbs.push({ label: subject.title, to: subjectPath(subject.slug), color: subject.color })
-  if (topic) crumbs.push({ label: topic.title, to: null })
+  if (topic) crumbs.push({ label: topic.title, to: topicPath(subject.slug, topic.slug), color: topic.items ? subject.color : null })
+  if (item) crumbs.push({ label: item.title, to: null })
 
   return (
     <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1 text-[13.5px] md:flex">

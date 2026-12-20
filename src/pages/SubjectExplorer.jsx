@@ -5,7 +5,8 @@ import ViewToggle, { useViewMode } from '@/components/layout/ViewToggle'
 import FolderCollection from '@/components/folders/FolderCollection'
 import FolderIcon from '@/components/folders/FolderIcon'
 import EmptyState from '@/components/folders/EmptyState'
-import { getSubject, topicPath } from '@/content/registry'
+import { getSubject, isCollection, itemCount, topicPath } from '@/content/registry'
+import { useProgress } from '@/lib/progress'
 import { prettyStamp, youtubeThumb } from '@/lib/youtube'
 import { useDocumentTitle } from '@/lib/useDocumentTitle'
 import NotFound from './NotFound'
@@ -48,18 +49,40 @@ export default function SubjectExplorer() {
   const { subjectSlug } = useParams()
   const subject = getSubject(subjectSlug)
   const [view, setView] = useViewMode()
+  const progress = useProgress()
   useDocumentTitle(subject?.title)
   if (!subject) return <NotFound />
 
   const minutes = subject.topics.reduce((n, t) => n + (t.readingTime || 0), 0)
-  const items = subject.topics.map((t) => ({
-    to: topicPath(subject.slug, t.slug),
-    title: t.title,
-    description: t.description,
-    icon: t.icon,
-    color: subject.color,
-    meta: [t.readingTime && `${t.readingTime} min read`, t.video?.[0] && `▶ ${prettyStamp(t.video[0].start)}`].filter(Boolean),
-  }))
+  const questions = itemCount(subject)
+  const solved = subject.topics.reduce((n, t) => n + (isCollection(t) ? progress.countDone(subject, t) : 0), 0)
+  const items = subject.topics.map((t) => {
+    if (isCollection(t)) {
+      const done = progress.countDone(subject, t)
+      return {
+        to: topicPath(subject.slug, t.slug),
+        title: t.title,
+        description: t.description,
+        icon: t.icon,
+        color: subject.color,
+        meta: [`${done}/${t.items.length} done`],
+        progress: { done, total: t.items.length },
+      }
+    }
+    return {
+      to: topicPath(subject.slug, t.slug),
+      title: t.title,
+      description: t.description,
+      icon: t.icon,
+      color: subject.color,
+      meta: [t.readingTime && `${t.readingTime} min read`, t.video?.[0] && `▶ ${prettyStamp(t.video[0].start)}`].filter(Boolean),
+    }
+  })
+  const status = !subject.topics.length
+    ? 'Empty folder'
+    : questions
+      ? `${subject.topics.length} topics · ${questions} questions · ${solved} done`
+      : `${subject.topics.length} topics · ${minutes} min of reading`
 
   return (
     <ExplorerLayout>
@@ -74,7 +97,7 @@ export default function SubjectExplorer() {
         title={subject.title}
         icon={<FolderIcon color={subject.color} size={20} />}
         toolbar={subject.topics.length > 0 && <ViewToggle view={view} onChange={setView} />}
-        status={subject.topics.length ? `${subject.topics.length} topics · ${minutes} min of reading` : 'Empty folder'}
+        status={status}
       >
         {subject.source && subject.topics.length > 0 && <SourceStrip source={subject.source} />}
         {subject.topics.length ? (

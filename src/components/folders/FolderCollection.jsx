@@ -6,7 +6,7 @@ import FolderItem from './FolderItem'
  * Grid / list of folders with Finder-like keyboard navigation:
  * arrow keys move the selection, Enter opens, Home/End jump.
  */
-export default function FolderCollection({ items, view }) {
+export default function FolderCollection({ items, view, Item = FolderItem }) {
   const [selected, setSelected] = useState(-1)
   const refs = useRef([])
   const container = useRef(null)
@@ -72,7 +72,7 @@ export default function FolderCollection({ items, view }) {
       role="list"
     >
       {items.map((item, i) => (
-        <FolderItem
+        <Item
           key={item.to}
           ref={(el) => (refs.current[i] = el)}
           item={item}

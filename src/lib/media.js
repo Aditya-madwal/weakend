@@ -49,24 +49,22 @@ export function useMediaVersion() {
 const PREFIX = '/src/assets/notes/'
 
 function parse(path) {
-  const [subject, topic, ...rest] = path.slice(PREFIX.length).split('/')
-  return { subject, topic, file: rest.join('/') }
+  const rel = path.slice(PREFIX.length)
+  const cut = rel.lastIndexOf('/')
+  return { folder: rel.slice(0, cut), file: rel.slice(cut + 1) }
 }
 
-/** All media for a topic, sorted by when it was added (then by name). */
-export function getTopicMedia(subjectSlug, topicSlug) {
-  const manifest = store.manifests[`${PREFIX}${subjectSlug}/${topicSlug}/media.json`] || {}
+/**
+ * All media in one notes folder (relative to src/assets/notes), e.g.
+ * "genai/embeddings" or "dsa/two-pointers/3sum". Sorted by when added, then name.
+ */
+export function getTopicMedia(folder) {
+  const manifest = store.manifests[`${PREFIX}${folder}/media.json`] || {}
   return Object.entries(store.files)
     .map(([path, url]) => ({ ...parse(path), url }))
-    .filter((m) => m.subject === subjectSlug && m.topic === topicSlug)
+    .filter((m) => m.folder === folder)
     .map((m) => ({ ...m, ...(manifest[m.file] || {}) }))
     .sort((a, b) => (a.addedAt || '').localeCompare(b.addedAt || '') || a.file.localeCompare(b.file))
 }
 
-export function resolveTopicImage(subjectSlug, topicSlug, src) {
-  if (!src) return null
-  if (/^(https?:|data:|\/)/.test(src)) return { url: src, file: src }
-  return getTopicMedia(subjectSlug, topicSlug).find((m) => m.file === src) || null
-}
-
-export const mediaFolder = (subjectSlug, topicSlug) => `src/assets/notes/${subjectSlug}/${topicSlug}/`
+export const mediaFolderPath = (folder) => `src/assets/notes/${folder}/`

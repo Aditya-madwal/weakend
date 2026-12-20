@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Check, Code2, FolderOpen, ImagePlus, Loader2, Trash2, UploadCloud, X } from 'lucide-react'
 import { useTopic } from '../notes/TopicContext'
-import { mediaFolder } from '@/lib/media'
+import { mediaFolderPath } from '@/lib/media'
 
 const ENDPOINT = '/__weakend/media'
 const ACCEPT = 'image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/avif'
@@ -49,7 +49,7 @@ const input =
  * media only — notes themselves are never edited here.
  */
 export default function MediaPanel({ open, onClose, headings }) {
-  const { subject, topic, media } = useTopic()
+  const { mediaFolder, media } = useTopic()
   const [file, setFile] = useState(null)
   const [preview, setPreview] = useState(null)
   const [meta, setMeta] = useState(EMPTY_META)
@@ -110,7 +110,7 @@ export default function MediaPanel({ open, onClose, headings }) {
     setError(null)
     try {
       const data = await readAsBase64(file)
-      const res = await request('POST', { subject: subject.slug, topic: topic.slug, filename: file.name, data, meta })
+      const res = await request('POST', { folder: mediaFolder, filename: file.name, data, meta })
       setNotice(`Saved as ${res.file}`)
       setFile(null)
       setMeta((m) => ({ ...EMPTY_META, section: m.section }))
@@ -124,7 +124,7 @@ export default function MediaPanel({ open, onClose, headings }) {
   const remove = async (m) => {
     if (!window.confirm(`Delete ${m.file}? This removes the file from the repository folder.`)) return
     try {
-      await request('DELETE', { subject: subject.slug, topic: topic.slug, file: m.file })
+      await request('DELETE', { folder: mediaFolder, file: m.file })
       setNotice(`Deleted ${m.file}`)
     } catch (err) {
       setError(err.message)
@@ -152,7 +152,7 @@ export default function MediaPanel({ open, onClose, headings }) {
           <div className="min-w-0 flex-1">
             <h2 className="text-[16px] font-semibold text-ink">Topic media</h2>
             <p className="mt-0.5 flex items-center gap-1.5 truncate font-mono text-[11.5px] text-muted">
-              <FolderOpen className="size-3.5 shrink-0" /> {mediaFolder(subject.slug, topic.slug)}
+              <FolderOpen className="size-3.5 shrink-0" /> {mediaFolderPath(mediaFolder)}
             </p>
           </div>
           <button onClick={onClose} className="grid size-8 place-items-center rounded-lg text-muted transition hover:bg-sunken hover:text-ink" aria-label="Close">

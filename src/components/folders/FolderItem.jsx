@@ -2,6 +2,7 @@ import { forwardRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import FolderIcon from './FolderIcon'
+import ProgressBar from '../dsa/ProgressBar'
 
 /**
  * A single folder in grid or list view.
@@ -25,6 +26,7 @@ const FolderItem = forwardRef(function FolderItem({ item, view, selected, onSele
         </div>
         <p className="hidden truncate text-[13.5px] text-muted md:block">{item.description}</p>
         <div className="hidden items-center gap-3 text-[12.5px] whitespace-nowrap text-faint tabular-nums md:flex">
+          {item.progress && <ProgressBar {...item.progress} showLabel={false} className="w-20" />}
           {item.meta?.map((m, i) => <span key={i}>{m}</span>)}
         </div>
         <ChevronRight className={`size-4 transition ${selected ? 'translate-x-0.5 text-accent' : 'text-faint'}`} />
@@ -62,6 +64,7 @@ const FolderItem = forwardRef(function FolderItem({ item, view, selected, onSele
           ))}
         </span>
       )}
+      {item.progress && <ProgressBar {...item.progress} showLabel={false} className="mt-2.5 w-28" />}
     </Link>
   )
 })
