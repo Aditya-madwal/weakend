@@ -1,0 +1,140 @@
+/**
+ * Gen AI — subject registry.
+ *
+ * To add a topic: create `topics/<Name>.jsx` (default-export a component that
+ * renders the notes) and add an entry below. Order here is display order.
+ */
+import {
+  Compass,
+  BrainCircuit,
+  Blocks,
+  Terminal,
+  MessagesSquare,
+  HardDrive,
+  Network,
+  Bot,
+  Braces,
+  FileJson,
+} from 'lucide-react'
+
+export const SOURCE_VIDEO = {
+  kind: 'youtube',
+  id: 'vwncYfhxbR0',
+  title: 'Generative AI Full Course (Part 1) | Beginner to Advanced | LangChain, LLMs & Prompt Engineering',
+  channel: 'Sheryians AI School',
+  instructor: 'Akarsh Vyas',
+  url: 'https://youtu.be/vwncYfhxbR0',
+  code: 'https://github.com/AkarshVyas/GenAI-Youtube-1',
+}
+
+const genai = {
+  slug: 'genai',
+  title: 'Gen AI',
+  description: 'LLMs, LangChain, embeddings, prompts and structured output — the foundations of building AI apps.',
+  color: 'blue',
+  source: SOURCE_VIDEO,
+  topics: [
+    {
+      slug: 'gen-ai-landscape',
+      title: 'The Gen AI Landscape',
+      description: 'Prerequisites, how research becomes an API you can call, and the roadmap of the series.',
+      icon: Compass,
+      readingTime: 4,
+      video: [{ start: '00:01:02', end: '00:11:08' }],
+      tags: ['prerequisites', 'roadmap', 'ai engineer', 'foundation models'],
+      load: () => import('./topics/GenAiLandscape.jsx'),
+    },
+    {
+      slug: 'large-language-models',
+      title: 'Large Language Models',
+      description: 'What an LLM actually is, how next-token prediction works, and the popular model families.',
+      icon: BrainCircuit,
+      readingTime: 5,
+      video: [{ start: '00:11:08', end: '00:18:01' }],
+      tags: ['llm', 'transformer', 'next token', 'gpt', 'gemini', 'claude', 'llama'],
+      load: () => import('./topics/LargeLanguageModels.jsx'),
+    },
+    {
+      slug: 'langchain-components',
+      title: 'LangChain & Its Components',
+      description: 'Why a framework is needed, and a tour of models, prompts, chains, memory, indexes and agents.',
+      icon: Blocks,
+      readingTime: 8,
+      video: [{ start: '00:18:01', end: '00:35:27' }],
+      tags: ['langchain', 'chains', 'memory', 'indexes', 'agents', 'framework'],
+      load: () => import('./topics/LangChainComponents.jsx'),
+    },
+    {
+      slug: 'project-setup',
+      title: 'Environment & Project Setup',
+      description: 'Virtual environments with uv, folder structure, API keys for every provider, and requirements.txt.',
+      icon: Terminal,
+      readingTime: 5,
+      video: [{ start: '00:35:27', end: '01:07:46' }],
+      tags: ['uv', 'venv', 'api key', '.env', 'requirements.txt', 'openai', 'groq', 'gemini', 'mistral'],
+      load: () => import('./topics/ProjectSetup.jsx'),
+    },
+    {
+      slug: 'chat-models',
+      title: 'Chat Models',
+      description: 'Calling any LLM through one interface: init_chat_model, provider classes, invoke, temperature and max_tokens.',
+      icon: MessagesSquare,
+      readingTime: 5,
+      video: [{ start: '01:07:46', end: '01:32:43' }],
+      tags: ['init_chat_model', 'invoke', 'temperature', 'max_tokens', 'ChatOpenAI', 'ChatMistralAI'],
+      load: () => import('./topics/ChatModels.jsx'),
+    },
+    {
+      slug: 'open-source-models',
+      title: 'Hugging Face & Local Models',
+      description: 'Open vs closed models, using Hugging Face endpoints, and running a small model on your own machine.',
+      icon: HardDrive,
+      readingTime: 6,
+      video: [{ start: '01:32:43', end: '01:52:16' }],
+      tags: ['hugging face', 'open source', 'local', 'TinyLlama', 'DeepSeek', 'transformers'],
+      load: () => import('./topics/OpenSourceModels.jsx'),
+    },
+    {
+      slug: 'embeddings',
+      title: 'Embedding Models',
+      description: 'Turning text into vectors that capture meaning — and why every RAG system depends on them.',
+      icon: Network,
+      readingTime: 5,
+      video: [{ start: '01:52:16', end: '02:08:56' }],
+      tags: ['embeddings', 'vectors', 'dimensions', 'similarity', 'semantic search', 'sentence-transformers'],
+      load: () => import('./topics/Embeddings.jsx'),
+    },
+    {
+      slug: 'building-a-chatbot',
+      title: 'Building a Chatbot',
+      description: 'A conversation loop, why the model forgets, message types, chat history and a Streamlit UI.',
+      icon: Bot,
+      readingTime: 9,
+      video: [{ start: '02:08:56', end: '02:55:32' }],
+      tags: ['chatbot', 'SystemMessage', 'HumanMessage', 'AIMessage', 'memory', 'streamlit', 'session_state'],
+      load: () => import('./topics/BuildingAChatbot.jsx'),
+    },
+    {
+      slug: 'prompt-templates',
+      title: 'Prompt Templates',
+      description: 'Reusable prompts with placeholders: PromptTemplate vs ChatPromptTemplate, built around the CineSage project.',
+      icon: Braces,
+      readingTime: 5,
+      video: [{ start: '02:55:32', end: '03:26:03' }],
+      tags: ['prompt engineering', 'PromptTemplate', 'ChatPromptTemplate', 'placeholders', 'CineSage'],
+      load: () => import('./topics/PromptTemplates.jsx'),
+    },
+    {
+      slug: 'structured-output',
+      title: 'Structured Output',
+      description: 'Getting machine-readable JSON from an LLM with Pydantic schemas and output parsers.',
+      icon: FileJson,
+      readingTime: 6,
+      video: [{ start: '03:26:03', end: '03:50:54' }],
+      tags: ['pydantic', 'json', 'PydanticOutputParser', 'format_instructions', 'schema', 'CineSage'],
+      load: () => import('./topics/StructuredOutput.jsx'),
+    },
+  ],
+}
+
+export default genai

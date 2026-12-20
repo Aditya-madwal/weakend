@@ -1,0 +1,135 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Colours are CSS variables so a dark theme can later be added
+ * by redefining them under a [data-theme='dark'] selector.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Newsreader Variable', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --color-canvas: #f6f5f3;
+  --color-surface: #ffffff;
+  --color-sunken: #f1f0ed;
+  --color-ink: #1c1c1e;
+  --color-ink-2: #3c3c40;
+  --color-muted: #6e6e73;
+  --color-faint: #a3a3a8;
+  --color-line: #e7e5e1;
+  --color-line-strong: #d9d6d0;
+
+  --color-accent: #2f6fed;
+  --color-accent-soft: #e8f0fe;
+  --color-accent-ink: #1d4fbf;
+
+  --shadow-window: 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.12);
+  --shadow-pop: 0 0 0 1px rgb(0 0 0 / 0.06), 0 4px 10px rgb(0 0 0 / 0.04), 0 24px 48px -16px rgb(0 0 0 / 0.22);
+
+  --animate-fade-in: fade-in 180ms ease-out;
+  --animate-pop-in: pop-in 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-rise: rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-slide-in: slide-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.97) translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-in {
+    from { opacity: 0.4; transform: translateX(32px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Notes prose: base styles for plain semantic HTML inside a topic.           */
+/* Rich elements (callouts, code, diagrams…) are styled in their components.  */
+/* -------------------------------------------------------------------------- */
+@layer components {
+  .note {
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: var(--color-ink-2);
+  }
+  .note :where(p) { margin: 1.1em 0; }
+  .note :where(strong) { color: var(--color-ink); font-weight: 600; }
+  .note :where(em) { font-style: italic; }
+  .note :where(a:not([data-plain])) {
+    color: var(--color-accent-ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 150ms;
+  }
+  .note :where(a:not([data-plain]):hover) { text-decoration-color: var(--color-accent); }
+  .note :where(ul, ol) { margin: 1em 0; padding-left: 1.4em; }
+  .note :where(ul) { list-style: none; }
+  .note :where(ul > li) { position: relative; }
+  .note :where(ul > li)::before {
+    content: '';
+    position: absolute;
+    left: -1em;
+    top: 0.72em;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--color-faint);
+  }
+  .note :where(ol) { list-style: decimal; }
+  .note :where(ol > li)::marker { color: var(--color-muted); font-variant-numeric: tabular-nums; font-size: 0.92em; }
+  .note :where(li) { margin: 0.4em 0; padding-left: 0.2em; }
+  .note :where(li > ul, li > ol) { margin: 0.3em 0; }
+  .note :where(:not(pre) > code) {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    padding: 0.12em 0.38em;
+    border-radius: 6px;
+    background: var(--color-sunken);
+    border: 1px solid var(--color-line);
+    color: #9a3b1b;
+    white-space: break-spaces;
+  }
+  .note :where(hr) { border: 0; height: 1px; background: var(--color-line); margin: 3rem 0; }
+  .note :where(h2, h3, h4) { scroll-margin-top: 84px; }
+}
+
+@layer utilities {
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+/* Mermaid output inherits the page typography. */
+.mermaid-host svg { max-width: 100%; height: auto; font-family: var(--font-sans) !important; }
