@@ -22,9 +22,9 @@ export default function DoneToggle({ done, onToggle, variant = 'pill', className
         className={`grid size-7 shrink-0 place-items-center rounded-full transition hover:scale-110 ${className}`}
       >
         {done ? (
-          <CircleCheck className="size-[22px] fill-[#1f8a4c] text-white" strokeWidth={2.2} />
+          <CircleCheck className="size-[22px] fill-green-solid text-white" strokeWidth={2.2} />
         ) : (
-          <Circle className="size-[20px] text-line-strong hover:text-[#1f8a4c]" strokeWidth={1.8} />
+          <Circle className="size-[20px] text-line-strong hover:text-green-solid" strokeWidth={1.8} />
         )}
       </button>
     )
@@ -35,7 +35,7 @@ export default function DoneToggle({ done, onToggle, variant = 'pill', className
       onClick={handle}
       aria-pressed={done}
       title={label}
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-semibold ring-1 transition ring-inset ${done ? 'bg-[#1f8a4c] text-white ring-[#1f8a4c] hover:bg-[#17683a]' : 'bg-white text-muted ring-line-strong hover:text-[#17683a] hover:ring-[#9fd3b3]'} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-semibold ring-1 transition ring-inset ${done ? 'bg-green-solid text-white ring-green-solid hover:bg-green-solid/85' : 'bg-surface text-muted ring-line-strong hover:text-green-ink hover:ring-green-line'} ${className}`}
     >
       {done ? <Check className="size-3.5" strokeWidth={2.6} /> : <Circle className="size-3" strokeWidth={2.4} />}
       {done ? 'Done' : 'Not done'}

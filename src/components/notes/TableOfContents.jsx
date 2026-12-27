@@ -95,7 +95,7 @@ export default function TableOfContents({ headings, active, onNavigate }) {
                   onNavigate?.()
                 }}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative block rounded-lg py-[5px] pr-2 text-[13.5px] leading-snug transition-colors ${h.level === 3 ? 'pl-7 text-[13px]' : 'pl-3'} ${isActive ? 'bg-accent-soft font-medium text-accent-ink' : 'text-muted hover:bg-[rgb(0_0_0/0.04)] hover:text-ink'}`}
+                className={`relative block rounded-lg py-[5px] pr-2 text-[13.5px] leading-snug transition-colors ${h.level === 3 ? 'pl-7 text-[13px]' : 'pl-3'} ${isActive ? 'bg-accent-soft font-medium text-accent-ink' : 'text-muted hover:bg-ink/4 hover:text-ink'}`}
               >
                 {h.level === 3 && (
                   <span className={`absolute top-1/2 left-3.5 h-px w-2 ${isActive ? 'bg-accent' : 'bg-line-strong'}`} aria-hidden />

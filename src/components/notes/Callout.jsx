@@ -1,13 +1,13 @@
 import { Info, Lightbulb, TriangleAlert, OctagonAlert, Sparkles, Shapes, BookMarked } from 'lucide-react'
 
 const VARIANTS = {
-  note: { label: 'Note', icon: Info, box: 'bg-[#f2f6ff] border-[#d8e4fd]', icon_: 'text-[#2f6fed]', title: 'text-[#1d4fbf]' },
-  tip: { label: 'Tip', icon: Lightbulb, box: 'bg-[#f0f8f3] border-[#cfe8d8]', icon_: 'text-[#1f8a4c]', title: 'text-[#17683a]' },
-  warning: { label: 'Watch out', icon: TriangleAlert, box: 'bg-[#fff8ec] border-[#f6e1b8]', icon_: 'text-[#c27803]', title: 'text-[#8f5a04]' },
-  important: { label: 'Important', icon: OctagonAlert, box: 'bg-[#fff3f2] border-[#f8d4d0]', icon_: 'text-[#d6402f]', title: 'text-[#a8301f]' },
-  analogy: { label: 'Analogy', icon: Shapes, box: 'bg-[#f7f3ff] border-[#e4dafb]', icon_: 'text-[#7a4fe0]', title: 'text-[#5b35b8]' },
-  insight: { label: 'Mental model', icon: Sparkles, box: 'bg-[#eef6fb] border-[#cfe5f2]', icon_: 'text-[#0e7fb5]', title: 'text-[#0b628c]' },
-  clarify: { label: 'Context', icon: BookMarked, box: 'bg-[#f6f5f2] border-line-strong', icon_: 'text-[#6b6458]', title: 'text-[#4a453d]' },
+  note: { label: 'Note', icon: Info, box: 'bg-blue-soft border-blue-line', icon_: 'text-blue-solid', title: 'text-blue-ink' },
+  tip: { label: 'Tip', icon: Lightbulb, box: 'bg-green-soft border-green-line', icon_: 'text-green-solid', title: 'text-green-ink' },
+  warning: { label: 'Watch out', icon: TriangleAlert, box: 'bg-amber-soft border-amber-line', icon_: 'text-amber-solid', title: 'text-amber-ink' },
+  important: { label: 'Important', icon: OctagonAlert, box: 'bg-rose-soft border-rose-line', icon_: 'text-rose-solid', title: 'text-rose-ink' },
+  analogy: { label: 'Analogy', icon: Shapes, box: 'bg-violet-soft border-violet-line', icon_: 'text-violet-solid', title: 'text-violet-ink' },
+  insight: { label: 'Mental model', icon: Sparkles, box: 'bg-sky-soft border-sky-line', icon_: 'text-sky-solid', title: 'text-sky-ink' },
+  clarify: { label: 'Context', icon: BookMarked, box: 'bg-clay-soft border-line-strong', icon_: 'text-clay-solid', title: 'text-clay-ink' },
 }
 
 /**

@@ -43,7 +43,7 @@ const FolderItem = forwardRef(function FolderItem({ item, view, selected, onSele
       style={style}
       className="group flex animate-rise flex-col items-center rounded-2xl px-3 pt-5 pb-4 text-center outline-none"
     >
-      <span className={`rounded-2xl p-2.5 transition-colors ${selected ? 'bg-[rgb(0_0_0/0.06)]' : ''}`}>
+      <span className={`rounded-2xl p-2.5 transition-colors ${selected ? 'bg-ink/6' : ''}`}>
         <FolderIcon color={item.color} icon={item.icon} size={92} />
       </span>
       <span

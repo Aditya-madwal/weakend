@@ -62,7 +62,7 @@ export default function CollectionExplorer({ subject, topic }) {
                   key={f.id}
                   onClick={() => setFilter(f.id)}
                   aria-pressed={filter === f.id}
-                  className={`h-7 rounded-md px-2.5 text-[12.5px] font-medium transition ${filter === f.id ? 'bg-white text-ink shadow-[0_1px_2px_rgb(0_0_0/0.12)]' : 'text-muted hover:text-ink'}`}
+                  className={`h-7 rounded-md px-2.5 text-[12.5px] font-medium transition ${filter === f.id ? 'bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.12)]' : 'text-muted hover:text-ink'}`}
                 >
                   {f.label}
                 </button>
@@ -73,7 +73,7 @@ export default function CollectionExplorer({ subject, topic }) {
         }
         status={`${all.length} questions · ${doneCount} done · ${all.length - doneCount} to go`}
       >
-        <div className="mb-4 flex flex-col gap-3 rounded-xl border border-line bg-[#fbfaf9] px-4 py-3 sm:flex-row sm:items-center sm:gap-6">
+        <div className="mb-4 flex flex-col gap-3 rounded-xl border border-line bg-subtle px-4 py-3 sm:flex-row sm:items-center sm:gap-6">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <span className="text-[13px] font-semibold text-ink">Progress</span>
             <ProgressBar done={doneCount} total={all.length} className="flex-1" />

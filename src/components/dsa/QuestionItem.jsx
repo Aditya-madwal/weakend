@@ -17,7 +17,7 @@ const QuestionItem = forwardRef(function QuestionItem({ item, view, selected, on
       rel="noreferrer"
       title="Open on LeetCode"
       aria-label={`Open ${item.title} on LeetCode`}
-      className="grid size-7 shrink-0 place-items-center rounded-lg text-faint transition hover:bg-[#fff4ec] hover:text-[#c2410c]"
+      className="grid size-7 shrink-0 place-items-center rounded-lg text-faint transition hover:bg-orange-soft hover:text-orange-solid"
     >
       <ExternalLink className="size-[15px]" />
     </a>
@@ -56,7 +56,7 @@ const QuestionItem = forwardRef(function QuestionItem({ item, view, selected, on
   return (
     <div style={style} onMouseEnter={onSelect} className="group flex animate-rise flex-col items-center rounded-2xl px-2 pt-4 pb-4 text-center">
       <Link ref={ref} to={item.to} onFocus={onSelect} className="flex flex-col items-center outline-none">
-        <span className={`relative rounded-2xl p-2.5 transition-colors ${selected ? 'bg-[rgb(0_0_0/0.06)]' : ''}`}>
+        <span className={`relative rounded-2xl p-2.5 transition-colors ${selected ? 'bg-ink/6' : ''}`}>
           <FolderIcon color={difficultyColor(item.difficulty)} icon={FileCode2} size={84} />
         </span>
         <span

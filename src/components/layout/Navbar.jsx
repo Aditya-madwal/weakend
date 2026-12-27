@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { Bookmark, ChevronLeft, ChevronRight } from 'lucide-react'
 import SearchBox from '../search/SearchBox'
 import Breadcrumbs from './Breadcrumbs'
+import ThemeToggle from './ThemeToggle'
+import { bookmarks, useBookmarks } from '@/lib/bookmarks'
 
 let maxIndex = 0
 
@@ -39,11 +41,33 @@ export function Logo() {
   )
 }
 
+/** Opens the bookmarks modal; badge = links still to do. */
+function BookmarksButton() {
+  const { list } = useBookmarks()
+  const todo = list.filter((b) => !b.done).length
+  return (
+    <button
+      type="button"
+      onClick={() => bookmarks.open()}
+      className="relative grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-surface/70 text-muted transition hover:border-line-strong hover:text-ink"
+      aria-label={`Bookmarks${todo ? ` (${todo} to do)` : ''}`}
+      title="Bookmarks"
+    >
+      <Bookmark className="size-[16px]" />
+      {todo > 0 && (
+        <span className="absolute -top-1 -right-1 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] leading-none font-semibold text-white tabular-nums">
+          {todo > 99 ? '99+' : todo}
+        </span>
+      )}
+    </button>
+  )
+}
+
 export default function Navbar({ leading }) {
   const navigate = useNavigate()
   const { back, forward } = useHistoryButtons()
   const btn =
-    'grid size-8 place-items-center rounded-lg text-muted transition enabled:hover:bg-[rgb(0_0_0/0.05)] enabled:hover:text-ink disabled:opacity-35'
+    'grid size-8 place-items-center rounded-lg text-muted transition enabled:hover:bg-ink/5 enabled:hover:text-ink disabled:opacity-35'
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-canvas/80 backdrop-blur-xl backdrop-saturate-150">
@@ -59,8 +83,10 @@ export default function Navbar({ leading }) {
           </button>
         </div>
         <Breadcrumbs />
-        <div className="ml-auto flex flex-1 justify-end md:max-w-[420px]">
+        <div className="ml-auto flex flex-1 items-center justify-end gap-2 md:max-w-[508px]">
           <SearchBox />
+          <BookmarksButton />
+          <ThemeToggle />
         </div>
       </div>
     </header>

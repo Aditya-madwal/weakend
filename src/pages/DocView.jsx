@@ -43,7 +43,7 @@ class ContentBoundary extends Component {
   render() {
     if (this.state.error) {
       return (
-        <div className="my-10 rounded-2xl border border-[#f8d4d0] bg-[#fff3f2] p-5 text-[14px] text-[#a8301f]">
+        <div className="my-10 rounded-2xl border border-rose-line bg-rose-soft p-5 text-[14px] text-rose-ink">
           <p className="font-semibold">These notes failed to load.</p>
           <pre className="mt-2 font-mono text-xs whitespace-pre-wrap opacity-80">{String(this.state.error?.message || this.state.error)}</pre>
         </div>
@@ -172,7 +172,7 @@ function DocBody({ subject, doc, docKey, back, eyebrow, meta, prev, next }) {
 
       <div className="flex">
         <aside
-          className={`sticky top-14 hidden h-[calc(100vh-3.5rem)] shrink-0 overflow-hidden border-r border-line/80 bg-[#f3f2ef]/60 transition-[width] duration-300 ease-out lg:block ${tocOpen ? 'w-[284px]' : 'w-0 border-r-0'}`}
+          className={`sticky top-14 hidden h-[calc(100vh-3.5rem)] shrink-0 overflow-hidden border-r border-line/80 bg-sunken/60 transition-[width] duration-300 ease-out lg:block ${tocOpen ? 'w-[284px]' : 'w-0 border-r-0'}`}
           aria-hidden={!tocOpen}
         >
           <div className="flex h-full w-[284px] flex-col">
@@ -180,7 +180,7 @@ function DocBody({ subject, doc, docKey, back, eyebrow, meta, prev, next }) {
               {sidebarHeader}
               <button
                 onClick={() => setTocOpen(false)}
-                className="mt-4 mr-3 grid size-8 shrink-0 place-items-center rounded-lg text-faint transition hover:bg-[rgb(0_0_0/0.05)] hover:text-ink"
+                className="mt-4 mr-3 grid size-8 shrink-0 place-items-center rounded-lg text-faint transition hover:bg-ink/5 hover:text-ink"
                 aria-label="Collapse sidebar"
                 title="Collapse sidebar"
               >
@@ -194,7 +194,7 @@ function DocBody({ subject, doc, docKey, back, eyebrow, meta, prev, next }) {
             <div className="border-t border-line/80 p-2">
               <button
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[12.5px] text-muted transition hover:bg-[rgb(0_0_0/0.04)] hover:text-ink"
+                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[12.5px] text-muted transition hover:bg-ink/4 hover:text-ink"
               >
                 <ArrowUp className="size-3.5" /> Back to top
               </button>
@@ -205,7 +205,7 @@ function DocBody({ subject, doc, docKey, back, eyebrow, meta, prev, next }) {
         {!tocOpen && (
           <button
             onClick={() => setTocOpen(true)}
-            className="fixed top-[72px] left-4 z-30 hidden animate-fade-in items-center gap-2 rounded-xl border border-line bg-white/90 px-3 py-2 text-[12.5px] font-medium text-ink-2 shadow-window backdrop-blur transition hover:text-ink lg:flex"
+            className="fixed top-[72px] left-4 z-30 hidden animate-fade-in items-center gap-2 rounded-xl border border-line bg-surface/90 px-3 py-2 text-[12.5px] font-medium text-ink-2 shadow-window backdrop-blur transition hover:text-ink lg:flex"
             aria-label="Show sidebar"
           >
             <PanelLeftOpen className="size-4" /> Contents
@@ -261,7 +261,7 @@ function DocBody({ subject, doc, docKey, back, eyebrow, meta, prev, next }) {
 
             <nav className="mt-20 grid gap-3 border-t border-line pt-8 sm:grid-cols-2" aria-label="More">
               {prev ? (
-                <Link to={prev.to} className="group rounded-2xl border border-line bg-white p-4 transition hover:border-line-strong hover:shadow-[0_8px_24px_-16px_rgb(0_0_0/0.25)]">
+                <Link to={prev.to} className="group rounded-2xl border border-line bg-surface p-4 transition hover:border-line-strong hover:shadow-[0_8px_24px_-16px_rgb(0_0_0/0.25)]">
                   <span className="flex items-center gap-1.5 text-[12px] text-faint">
                     <ArrowLeft className="size-3.5 transition group-hover:-translate-x-0.5" /> Previous
                   </span>
@@ -271,7 +271,7 @@ function DocBody({ subject, doc, docKey, back, eyebrow, meta, prev, next }) {
                 <span className="hidden sm:block" />
               )}
               {next && (
-                <Link to={next.to} className="group rounded-2xl border border-line bg-white p-4 text-right transition hover:border-line-strong hover:shadow-[0_8px_24px_-16px_rgb(0_0_0/0.25)]">
+                <Link to={next.to} className="group rounded-2xl border border-line bg-surface p-4 text-right transition hover:border-line-strong hover:shadow-[0_8px_24px_-16px_rgb(0_0_0/0.25)]">
                   <span className="flex items-center justify-end gap-1.5 text-[12px] text-faint">
                     Next <ArrowRight className="size-3.5 transition group-hover:translate-x-0.5" />
                   </span>

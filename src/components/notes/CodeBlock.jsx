@@ -4,18 +4,18 @@ import { Check, Copy } from 'lucide-react'
 import { dedent } from '@/lib/dedent'
 
 const theme = {
-  plain: { color: '#26262b', backgroundColor: 'transparent' },
+  plain: { color: 'var(--code-plain)', backgroundColor: 'transparent' },
   styles: [
-    { types: ['comment', 'prolog', 'doctype', 'cdata'], style: { color: '#8e8e93', fontStyle: 'italic' } },
-    { types: ['string', 'attr-value', 'char', 'triple-quoted-string', 'string-interpolation'], style: { color: '#18794e' } },
-    { types: ['keyword', 'selector', 'important', 'atrule'], style: { color: '#b4237a' } },
-    { types: ['builtin', 'class-name', 'maybe-class-name'], style: { color: '#8a4b00' } },
-    { types: ['function', 'method'], style: { color: '#2456c7' } },
-    { types: ['number', 'boolean', 'constant', 'symbol'], style: { color: '#b75400' } },
-    { types: ['decorator', 'annotation'], style: { color: '#9b5d00' } },
-    { types: ['property', 'attr-name', 'tag'], style: { color: '#2456c7' } },
-    { types: ['operator', 'punctuation'], style: { color: '#77777e' } },
-    { types: ['variable', 'parameter'], style: { color: '#26262b' } },
+    { types: ['comment', 'prolog', 'doctype', 'cdata'], style: { color: 'var(--code-comment)', fontStyle: 'italic' } },
+    { types: ['string', 'attr-value', 'char', 'triple-quoted-string', 'string-interpolation'], style: { color: 'var(--code-string)' } },
+    { types: ['keyword', 'selector', 'important', 'atrule'], style: { color: 'var(--code-keyword)' } },
+    { types: ['builtin', 'class-name', 'maybe-class-name'], style: { color: 'var(--code-builtin)' } },
+    { types: ['function', 'method'], style: { color: 'var(--code-fn)' } },
+    { types: ['number', 'boolean', 'constant', 'symbol'], style: { color: 'var(--code-number)' } },
+    { types: ['decorator', 'annotation'], style: { color: 'var(--code-decorator)' } },
+    { types: ['property', 'attr-name', 'tag'], style: { color: 'var(--code-fn)' } },
+    { types: ['operator', 'punctuation'], style: { color: 'var(--code-punct)' } },
+    { types: ['variable', 'parameter'], style: { color: 'var(--code-plain)' } },
   ],
 }
 
@@ -54,8 +54,8 @@ export default function CodeBlock({ code, language = 'python', filename, highlig
 
   return (
     <figure className="my-7">
-      <div className="overflow-hidden rounded-2xl border border-line bg-[#fbfaf8] shadow-[0_1px_0_rgb(0_0_0/0.02)]">
-        <div className="flex items-center justify-between border-b border-line bg-white/70 py-1.5 pr-2 pl-4">
+      <div className="overflow-hidden rounded-2xl border border-line bg-subtle shadow-[0_1px_0_rgb(0_0_0/0.02)]">
+        <div className="flex items-center justify-between border-b border-line bg-surface/70 py-1.5 pr-2 pl-4">
           <span className="flex items-center gap-2 font-mono text-[12.5px] text-muted">
             {filename ? <span className="text-ink-2">{filename}</span> : LABELS[language] || language}
             {filename && <span className="rounded bg-sunken px-1.5 py-px text-[10.5px] text-faint">{LABELS[language] || language}</span>}
@@ -73,10 +73,10 @@ export default function CodeBlock({ code, language = 'python', filename, highlig
                       key={i}
                       data-line
                       {...lineProps}
-                      className={`${lineClass} flex pr-5 ${hl.has(i + 1) ? 'bg-[#fff3c4]/70 shadow-[inset_3px_0_0_#e8b400]' : ''}`}
+                      className={`${lineClass} flex pr-5 ${hl.has(i + 1) ? 'bg-code-hl/70 shadow-[inset_3px_0_0_var(--color-code-hl-edge)]' : ''}`}
                     >
                       {numbered && (
-                        <span data-noindex className="w-10 shrink-0 pr-4 text-right text-[12px] text-[#c2c0bb] select-none">{i + 1}</span>
+                        <span data-noindex className="w-10 shrink-0 pr-4 text-right text-[12px] text-faint select-none">{i + 1}</span>
                       )}
                       <span className={numbered ? '' : 'pl-4'}>
                         {line.map((token, j) => {

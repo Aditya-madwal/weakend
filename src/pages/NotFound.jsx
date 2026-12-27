@@ -11,7 +11,7 @@ export default function NotFound() {
         <EmptyState
           title="This folder doesn’t exist"
           action={
-            <Link to="/" className="rounded-xl bg-ink px-4 py-2 text-[14px] font-medium text-white transition hover:bg-ink-2">
+            <Link to="/" className="rounded-xl bg-ink px-4 py-2 text-[14px] font-medium text-canvas transition hover:bg-ink-2">
               Back to library
             </Link>
           }

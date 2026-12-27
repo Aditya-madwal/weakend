@@ -28,7 +28,7 @@ function NextTokenBars() {
   ]
   return (
     <figure className="my-8">
-      <div className="overflow-hidden rounded-2xl border border-line bg-white p-4 sm:p-6">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface p-4 sm:p-6">
         <p className="mb-4 text-center text-[15px]">
           <span className="text-muted">Context:</span> <strong>“{prompt} ___”</strong>
         </p>
@@ -36,10 +36,10 @@ function NextTokenBars() {
           {candidates.map((c, i) => (
             <div key={c.token} className="flex items-center gap-3">
               <code className="w-24 shrink-0 text-right">{c.token}</code>
-              <div className="h-5 flex-1 overflow-hidden rounded-md bg-[#f2f0ec]">
+              <div className="h-5 flex-1 overflow-hidden rounded-md bg-sunken">
                 <div
                   className="h-full rounded-md"
-                  style={{ width: `${Math.max(c.p * 100, 2)}%`, background: i === 0 ? '#2f6fed' : '#b9c6e4' }}
+                  style={{ width: `${Math.max(c.p * 100, 2)}%`, background: i === 0 ? 'var(--color-blue-solid)' : 'var(--color-blue-line)' }}
                 />
               </div>
               <span className="w-12 shrink-0 text-[13px] tabular-nums text-muted">{Math.round(c.p * 100)}%</span>

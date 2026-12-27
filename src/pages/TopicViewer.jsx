@@ -42,7 +42,7 @@ export default function TopicViewer() {
                 target="_blank"
                 rel="noreferrer"
                 data-plain
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#f3d2d0] bg-[#fff5f4] px-2 py-1 text-[12.5px] font-medium text-[#c0362c] transition hover:bg-[#ffecea]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-line bg-rose-soft px-2 py-1 text-[12.5px] font-medium text-rose-solid transition hover:bg-rose-chip"
               >
                 <CirclePlay className="size-3.5" />
                 <span className="tabular-nums">

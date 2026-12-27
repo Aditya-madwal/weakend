@@ -34,12 +34,12 @@ function TemperatureBars() {
     return e.map((v) => v / sum)
   }
   const panels = [
-    { t: 0.2, label: 'Low temperature (0.2)', color: '#2f6fed', note: 'Almost always “bright”: focused, repeatable' },
-    { t: 1.0, label: 'High temperature (1.0)', color: '#d97706', note: 'Other words get a real chance: varied, creative' },
+    { t: 0.2, label: 'Low temperature (0.2)', color: 'var(--color-blue-solid)', note: 'Almost always “bright”: focused, repeatable' },
+    { t: 1.0, label: 'High temperature (1.0)', color: 'var(--color-amber-solid)', note: 'Other words get a real chance: varied, creative' },
   ]
   return (
     <figure className="my-8">
-      <div className="grid gap-4 rounded-2xl border border-line bg-white p-4 sm:grid-cols-2 sm:p-6">
+      <div className="grid gap-4 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-2 sm:p-6">
         {panels.map((p) => {
           const pr = probs(p.t)
           return (

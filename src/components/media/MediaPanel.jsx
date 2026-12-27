@@ -41,7 +41,7 @@ function Field({ label, hint, children }) {
 }
 
 const input =
-  'w-full rounded-lg border border-line bg-white px-3 py-2 text-[14px] text-ink outline-none transition placeholder:text-faint focus:border-[#bcd0fb] focus:shadow-[0_0_0_3px_rgb(47_111_237/0.12)]'
+  'w-full rounded-lg border border-line bg-surface px-3 py-2 text-[14px] text-ink outline-none transition placeholder:text-faint focus:border-blue-line focus:shadow-[0_0_0_3px_rgb(47_111_237/0.12)]'
 
 /**
  * Media manager for one topic. Adds images to the topic's asset folder through
@@ -148,7 +148,7 @@ export default function MediaPanel({ open, onClose, headings }) {
         aria-label="Topic media"
         className="relative flex h-full w-full max-w-[480px] animate-slide-in flex-col bg-canvas shadow-pop"
       >
-        <header className="flex items-start gap-3 border-b border-line bg-white px-5 py-4">
+        <header className="flex items-start gap-3 border-b border-line bg-surface px-5 py-4">
           <div className="min-w-0 flex-1">
             <h2 className="text-[16px] font-semibold text-ink">Topic media</h2>
             <p className="mt-0.5 flex items-center gap-1.5 truncate font-mono text-[11.5px] text-muted">
@@ -170,7 +170,7 @@ export default function MediaPanel({ open, onClose, headings }) {
                   onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
                   onDragLeave={() => setDragging(false)}
                   onDrop={(e) => { e.preventDefault(); setDragging(false); choose(e.dataTransfer.files?.[0]) }}
-                  className={`flex w-full flex-col items-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition ${dragging ? 'border-accent bg-accent-soft' : 'border-line-strong bg-white hover:border-[#bcd0fb] hover:bg-[#fafcff]'}`}
+                  className={`flex w-full flex-col items-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition ${dragging ? 'border-accent bg-accent-soft' : 'border-line-strong bg-surface hover:border-blue-line hover:bg-blue-soft'}`}
                 >
                   <span className="grid size-12 place-items-center rounded-2xl bg-accent-soft text-accent">
                     <UploadCloud className="size-6" />
@@ -179,7 +179,7 @@ export default function MediaPanel({ open, onClose, headings }) {
                   <span className="mt-1 text-[12.5px] text-muted">PNG, JPG, WebP, GIF, SVG or AVIF · you can also paste a screenshot</span>
                 </button>
               ) : (
-                <div className="animate-fade-in space-y-4 rounded-2xl border border-line bg-white p-4">
+                <div className="animate-fade-in space-y-4 rounded-2xl border border-line bg-surface p-4">
                   <div className="relative overflow-hidden rounded-xl border border-line bg-sunken">
                     <img src={preview} alt="" className="mx-auto max-h-56 object-contain" />
                     <button onClick={() => setFile(null)} className="absolute top-2 right-2 rounded-lg bg-black/50 p-1 text-white backdrop-blur hover:bg-black/70" aria-label="Remove selected image">
@@ -217,7 +217,7 @@ export default function MediaPanel({ open, onClose, headings }) {
                   <button
                     onClick={upload}
                     disabled={busy}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-[14px] font-medium text-white transition hover:bg-ink-2 disabled:opacity-60"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-[14px] font-medium text-canvas transition hover:bg-ink-2 disabled:opacity-60"
                   >
                     {busy ? <Loader2 className="size-4 animate-spin" /> : <ImagePlus className="size-4" />}
                     {busy ? 'Saving…' : 'Add to topic'}
@@ -227,7 +227,7 @@ export default function MediaPanel({ open, onClose, headings }) {
               <input ref={fileInput} type="file" accept={ACCEPT} hidden onChange={(e) => { choose(e.target.files?.[0]); e.target.value = '' }} />
             </section>
           ) : (
-            <div className="rounded-2xl border border-line bg-white p-5 text-[13.5px] leading-relaxed text-muted">
+            <div className="rounded-2xl border border-line bg-surface p-5 text-[13.5px] leading-relaxed text-muted">
               <p className="font-medium text-ink">Uploads are available in local development</p>
               <p className="mt-1">
                 Run <code className="rounded bg-sunken px-1 font-mono text-[12px]">npm run dev</code> to add images — they are written straight into this topic’s folder in the repository. Agents can also drop files there and reference them with{' '}
@@ -236,9 +236,9 @@ export default function MediaPanel({ open, onClose, headings }) {
             </div>
           )}
 
-          {error && <p className="rounded-xl border border-[#f8d4d0] bg-[#fff3f2] px-4 py-2.5 text-[13px] text-[#a8301f]">{error}</p>}
+          {error && <p className="rounded-xl border border-rose-line bg-rose-soft px-4 py-2.5 text-[13px] text-rose-ink">{error}</p>}
           {notice && (
-            <p className="flex items-center gap-2 rounded-xl border border-[#cfe8d8] bg-[#f0f8f3] px-4 py-2.5 text-[13px] text-[#17683a]">
+            <p className="flex items-center gap-2 rounded-xl border border-green-line bg-green-soft px-4 py-2.5 text-[13px] text-green-ink">
               <Check className="size-4" /> {notice}
             </p>
           )}
@@ -252,7 +252,7 @@ export default function MediaPanel({ open, onClose, headings }) {
             ) : (
               <ul className="space-y-2">
                 {media.map((m) => (
-                  <li key={m.file} className="flex items-center gap-3 rounded-xl border border-line bg-white p-2">
+                  <li key={m.file} className="flex items-center gap-3 rounded-xl border border-line bg-surface p-2">
                     <img src={m.url} alt="" className="size-14 shrink-0 rounded-lg border border-line bg-sunken object-cover" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[13.5px] font-medium text-ink">{m.caption || m.file}</p>
@@ -260,10 +260,10 @@ export default function MediaPanel({ open, onClose, headings }) {
                       <p className="truncate text-[11.5px] text-muted">→ {placementLabel(m.section)}</p>
                     </div>
                     <button onClick={() => copySnippet(m)} title="Copy <Figure> snippet" className="grid size-8 place-items-center rounded-lg text-muted transition hover:bg-sunken hover:text-ink" aria-label="Copy Figure snippet">
-                      {copied === m.file ? <Check className="size-4 text-[#1f8a4c]" /> : <Code2 className="size-4" />}
+                      {copied === m.file ? <Check className="size-4 text-green-solid" /> : <Code2 className="size-4" />}
                     </button>
                     {canUpload && (
-                      <button onClick={() => remove(m)} title="Delete image" className="grid size-8 place-items-center rounded-lg text-muted transition hover:bg-[#fff3f2] hover:text-[#d6402f]" aria-label="Delete image">
+                      <button onClick={() => remove(m)} title="Delete image" className="grid size-8 place-items-center rounded-lg text-muted transition hover:bg-rose-soft hover:text-rose-solid" aria-label="Delete image">
                         <Trash2 className="size-4" />
                       </button>
                     )}

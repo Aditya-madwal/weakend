@@ -28,7 +28,7 @@ export default function ViewToggle({ view, onChange }) {
       aria-label={label}
       aria-pressed={view === value}
       title={label}
-      className={`grid h-7 w-8 place-items-center rounded-md transition ${view === value ? 'bg-white text-ink shadow-[0_1px_2px_rgb(0_0_0/0.12)]' : 'text-muted hover:text-ink'}`}
+      className={`grid h-7 w-8 place-items-center rounded-md transition ${view === value ? 'bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.12)]' : 'text-muted hover:text-ink'}`}
     >
       <Icon className="size-[15px]" />
     </button>

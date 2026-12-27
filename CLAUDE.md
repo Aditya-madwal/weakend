@@ -90,6 +90,16 @@ and must pass the examples. Extra components for questions:
 
 Media folder for a question: `src/assets/notes/dsa/<topic>/<question>/`.
 
+## Bookmarks
+
+A to-do list of saved links (sidebar section, navbar button, centred modal), stored in **Supabase**
+(`public.bookmarks`: `id, name, link, category: course|video|blog|other, done, created_at`).
+No sign-in (single-user site): the publishable key can read/write that one table; inserts are capped at 5000 rows.
+- Schema + policies: `supabase/migrations/`.
+- Client: `src/lib/supabase.js` (lazy-loaded) and `src/lib/bookmarks.js` (store, optimistic updates, Realtime sync).
+- Config: `.env.local` (git-ignored) with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` — see `.env.example`.
+  Only the publishable key may ever be used in the frontend; never the database connection string or secret key.
+
 ## Writing notes — components
 
 Import from `@/components/notes`. Plain semantic HTML (`p`, `ul`, `ol`, `strong`, `em`, `code`, `a`) is styled automatically.
@@ -115,6 +125,9 @@ Import from `@/components/notes`. Plain semantic HTML (`p`, `ul`, `ol`, `strong`
 | `<References items={[{title,source,url,description?,kind}]}>` | Final section. `kind`: docs · code · paper · article · video. The subject's source video is prepended automatically. |
 
 Tones: blue · green · amber · rose · violet · teal · neutral. Icons: `lucide-react`.
+**Colours: never hardcode hex/`bg-white`** — the app has light and dark themes. Use the tokens from `src/index.css`
+(`bg-surface`, `bg-sunken`, `text-ink`, `text-muted`, `border-line`, and per tone `bg-<tone>-soft|chip`, `border-<tone>-line`,
+`text-<tone>-solid|ink`). In SVG/inline styles use `style={{ fill: 'var(--color-ink)' }}`. Check both themes (toggle in the navbar).
 A topic may define small local components (e.g. a bespoke SVG illustration) when a diagram library can't express the idea.
 See `src/content/genai/topics/Embeddings.jsx` for the reference implementation.
 

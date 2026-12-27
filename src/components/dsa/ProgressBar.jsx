@@ -9,7 +9,7 @@ export default function ProgressBar({ done, total, showLabel = true, className =
         </span>
       )}
       <div className="h-1.5 min-w-16 flex-1 overflow-hidden rounded-full bg-sunken" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-        <div className="h-full rounded-full bg-[#1f8a4c] transition-[width] duration-500" style={{ width: `${pct}%` }} />
+        <div className="h-full rounded-full bg-green-solid transition-[width] duration-500" style={{ width: `${pct}%` }} />
       </div>
     </div>
   )

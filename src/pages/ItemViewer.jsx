@@ -40,7 +40,7 @@ export default function ItemViewer() {
               target="_blank"
               rel="noreferrer"
               data-plain
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-semibold text-ink-2 ring-1 ring-line-strong transition ring-inset hover:text-[#c2410c] hover:ring-[#f3c9a8]"
+              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] font-semibold text-ink-2 ring-1 ring-line-strong transition ring-inset hover:text-orange-solid hover:ring-orange-line"
             >
               LeetCode <ExternalLink className="size-3" />
             </a>

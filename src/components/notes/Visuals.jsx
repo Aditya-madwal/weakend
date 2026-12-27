@@ -2,13 +2,13 @@ import { ArrowDown, ArrowRight } from 'lucide-react'
 import { Children, Fragment } from 'react'
 
 export const TONES = {
-  blue: { chip: 'bg-[#e8f0fe] text-[#1d4fbf]', ring: 'border-[#cfdcfb]', dot: 'bg-[#2f6fed]', soft: 'bg-[#f5f8ff]' },
-  green: { chip: 'bg-[#e4f4ea] text-[#17683a]', ring: 'border-[#cbe7d5]', dot: 'bg-[#1f8a4c]', soft: 'bg-[#f4faf6]' },
-  amber: { chip: 'bg-[#fdf1d8] text-[#8f5a04]', ring: 'border-[#f3dfb2]', dot: 'bg-[#d68a00]', soft: 'bg-[#fffaf0]' },
-  rose: { chip: 'bg-[#fde6e3] text-[#a8301f]', ring: 'border-[#f6d0ca]', dot: 'bg-[#d6402f]', soft: 'bg-[#fff6f5]' },
-  violet: { chip: 'bg-[#efe8fe] text-[#5b35b8]', ring: 'border-[#e0d5fa]', dot: 'bg-[#7a4fe0]', soft: 'bg-[#faf7ff]' },
-  teal: { chip: 'bg-[#dff3f1] text-[#0f6b63]', ring: 'border-[#c6e8e4]', dot: 'bg-[#14948a]', soft: 'bg-[#f3fbfa]' },
-  neutral: { chip: 'bg-sunken text-ink-2', ring: 'border-line', dot: 'bg-faint', soft: 'bg-white' },
+  blue: { chip: 'bg-blue-chip text-blue-ink', ring: 'border-blue-line', dot: 'bg-blue-solid', soft: 'bg-blue-soft' },
+  green: { chip: 'bg-green-chip text-green-ink', ring: 'border-green-line', dot: 'bg-green-solid', soft: 'bg-green-soft' },
+  amber: { chip: 'bg-amber-chip text-amber-ink', ring: 'border-amber-line', dot: 'bg-amber-solid', soft: 'bg-amber-soft' },
+  rose: { chip: 'bg-rose-chip text-rose-ink', ring: 'border-rose-line', dot: 'bg-rose-solid', soft: 'bg-rose-soft' },
+  violet: { chip: 'bg-violet-chip text-violet-ink', ring: 'border-violet-line', dot: 'bg-violet-solid', soft: 'bg-violet-soft' },
+  teal: { chip: 'bg-teal-chip text-teal-ink', ring: 'border-teal-line', dot: 'bg-teal-solid', soft: 'bg-teal-soft' },
+  neutral: { chip: 'bg-sunken text-ink-2', ring: 'border-line', dot: 'bg-faint', soft: 'bg-surface' },
 }
 
 /**
@@ -24,7 +24,7 @@ export function Flow({ steps = [], caption }) {
           const Icon = s.icon
           return (
             <Fragment key={i}>
-              <div className={`flex-1 rounded-2xl border bg-white p-4 ${t.ring}`}>
+              <div className={`flex-1 rounded-2xl border bg-surface p-4 ${t.ring}`}>
                 <div className="flex items-center gap-2">
                   {Icon ? (
                     <span className={`grid size-7 place-items-center rounded-lg ${t.chip}`}>
@@ -60,7 +60,7 @@ export function Steps({ children }) {
       {items.map((child, i) => (
         <li key={i} className="relative !my-0 flex gap-4 !pl-0 pb-7 last:pb-0 before:!hidden">
           {i < items.length - 1 && <span className="absolute top-8 bottom-0 left-[13px] w-px bg-line" aria-hidden />}
-          <span className="relative z-10 grid size-[27px] shrink-0 place-items-center rounded-full border border-line-strong bg-white text-[12px] font-semibold text-ink-2 tabular-nums shadow-sm">
+          <span className="relative z-10 grid size-[27px] shrink-0 place-items-center rounded-full border border-line-strong bg-surface text-[12px] font-semibold text-ink-2 tabular-nums shadow-sm">
             {i + 1}
           </span>
           <div className="min-w-0 flex-1 pt-0.5">{child}</div>
@@ -86,7 +86,7 @@ export function Step({ title, children }) {
 export function DataTable({ columns = [], rows = [], caption, firstColumnStrong = true }) {
   return (
     <figure className="my-8">
-      <div className="scrollbar-thin overflow-x-auto rounded-2xl border border-line bg-white">
+      <div className="scrollbar-thin overflow-x-auto rounded-2xl border border-line bg-surface">
         <table className="w-full border-collapse text-left text-[14.5px] leading-relaxed">
           <thead>
             <tr className="bg-sunken/70">
@@ -99,7 +99,7 @@ export function DataTable({ columns = [], rows = [], caption, firstColumnStrong 
           </thead>
           <tbody>
             {rows.map((row, r) => (
-              <tr key={r} className="transition-colors hover:bg-[#fbfaf8]">
+              <tr key={r} className="transition-colors hover:bg-subtle">
                 {row.map((cell, c) => (
                   <td
                     key={c}
@@ -172,7 +172,7 @@ export function CardGrid({ items = [], columns = 3 }) {
         const t = TONES[it.tone || 'neutral']
         const Icon = it.icon
         return (
-          <div key={i} className="rounded-2xl border border-line bg-white p-4 transition hover:border-line-strong hover:shadow-[0_6px_20px_-12px_rgb(0_0_0/0.18)]">
+          <div key={i} className="rounded-2xl border border-line bg-surface p-4 transition hover:border-line-strong hover:shadow-[0_6px_20px_-12px_rgb(0_0_0/0.18)]">
             <div className="flex items-center justify-between">
               {Icon ? (
                 <span className={`grid size-8 place-items-center rounded-xl ${t.chip}`}>
@@ -193,7 +193,7 @@ export function CardGrid({ items = [], columns = 3 }) {
 /** A defined term. <Definition term="Embedding">A list of numbers…</Definition> */
 export function Definition({ term, children, aka }) {
   return (
-    <div className="my-7 rounded-2xl border border-line bg-white px-5 py-4">
+    <div className="my-7 rounded-2xl border border-line bg-surface px-5 py-4">
       <p className="!m-0 flex flex-wrap items-baseline gap-x-2">
         <span className="text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">Definition</span>
       </p>

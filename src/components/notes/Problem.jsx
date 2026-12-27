@@ -6,7 +6,7 @@ import { Clock, HardDrive } from 'lucide-react'
  */
 export function Example({ n, input, output, children }) {
   return (
-    <div className="my-4 overflow-hidden rounded-2xl border border-line bg-white">
+    <div className="my-4 overflow-hidden rounded-2xl border border-line bg-surface">
       <p className="!m-0 border-b border-line bg-sunken/60 px-4 py-2 text-[12px] font-semibold tracking-[0.06em] text-muted uppercase">
         Example{n ? ` ${n}` : ''}
       </p>
@@ -30,17 +30,17 @@ export function Complexity({ time, space, note }) {
   return (
     <div className="my-6 flex flex-wrap items-center gap-2">
       {time && (
-        <span className="inline-flex items-center gap-2 rounded-xl border border-[#cfdcfb] bg-[#f5f8ff] px-3 py-1.5 text-[13px]">
-          <Clock className="size-3.5 text-[#2f6fed]" />
+        <span className="inline-flex items-center gap-2 rounded-xl border border-blue-line bg-blue-soft px-3 py-1.5 text-[13px]">
+          <Clock className="size-3.5 text-blue-solid" />
           <span className="text-muted">Time</span>
-          <code className="!border-0 !bg-transparent !p-0 font-mono !text-[13.5px] font-semibold !text-[#1d4fbf]">{time}</code>
+          <code className="!border-0 !bg-transparent !p-0 font-mono !text-[13.5px] font-semibold !text-blue-ink">{time}</code>
         </span>
       )}
       {space && (
-        <span className="inline-flex items-center gap-2 rounded-xl border border-[#e0d5fa] bg-[#faf7ff] px-3 py-1.5 text-[13px]">
-          <HardDrive className="size-3.5 text-[#7a4fe0]" />
+        <span className="inline-flex items-center gap-2 rounded-xl border border-violet-line bg-violet-soft px-3 py-1.5 text-[13px]">
+          <HardDrive className="size-3.5 text-violet-solid" />
           <span className="text-muted">Space</span>
-          <code className="!border-0 !bg-transparent !p-0 font-mono !text-[13.5px] font-semibold !text-[#5b35b8]">{space}</code>
+          <code className="!border-0 !bg-transparent !p-0 font-mono !text-[13.5px] font-semibold !text-violet-ink">{space}</code>
         </span>
       )}
       {note && <span className="text-[13px] text-muted">{note}</span>}
@@ -66,7 +66,7 @@ const inRange = (i, r) => Array.isArray(r) && i >= r[0] && i <= r[1]
 export function ArrayTrace({ steps = [], caption, showIndex = true }) {
   return (
     <figure className="my-8">
-      <div className="scrollbar-thin overflow-x-auto rounded-2xl border border-line bg-white">
+      <div className="scrollbar-thin overflow-x-auto rounded-2xl border border-line bg-surface">
         <ol className="!m-0 !list-none divide-y divide-line !p-0">
           {steps.map((s, k) => {
             const values = typeof s.array === 'string' ? [...s.array] : s.array || []
@@ -93,19 +93,19 @@ export function ArrayTrace({ steps = [], caption, showIndex = true }) {
                             <span
                               className={`grid h-9 w-10 place-items-center rounded-lg border font-mono text-[13.5px] transition ${
                                 found
-                                  ? 'border-[#1f8a4c] bg-[#e4f4ea] font-semibold text-[#17683a]'
+                                  ? 'border-green-solid bg-green-chip font-semibold text-green-ink'
                                   : hl
-                                    ? 'border-[#2f6fed] bg-[#e8f0fe] font-semibold text-[#1d4fbf]'
+                                    ? 'border-blue-solid bg-blue-chip font-semibold text-blue-ink'
                                     : win
-                                      ? 'border-[#d9cdfa] bg-[#f5f1ff] text-ink'
+                                      ? 'border-violet-line bg-violet-soft text-ink'
                                       : dim
                                         ? 'border-line bg-sunken/60 text-faint'
-                                        : 'border-line bg-white text-ink'
+                                        : 'border-line bg-surface text-ink'
                               }`}
                             >
                               {String(v)}
                             </span>
-                            <span className="mt-1 flex min-h-4 flex-col items-center font-mono text-[10.5px] leading-tight font-semibold text-[#c2410c]">
+                            <span className="mt-1 flex min-h-4 flex-col items-center font-mono text-[10.5px] leading-tight font-semibold text-orange-solid">
                               {(ptrAt[i] || []).map((p) => (
                                 <span key={p}>↑{p}</span>
                               ))}

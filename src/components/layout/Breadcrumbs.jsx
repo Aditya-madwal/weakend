@@ -28,7 +28,7 @@ export default function Breadcrumbs() {
                 <span className="truncate">{c.label}</span>
               </span>
             ) : (
-              <Link to={c.to} className="flex shrink-0 items-center gap-1.5 rounded-md px-1.5 py-1 text-muted transition hover:bg-[rgb(0_0_0/0.05)] hover:text-ink">
+              <Link to={c.to} className="flex shrink-0 items-center gap-1.5 rounded-md px-1.5 py-1 text-muted transition hover:bg-ink/5 hover:text-ink">
                 {c.color && <FolderIcon color={c.color} size={16} />}
                 {c.label}
               </Link>

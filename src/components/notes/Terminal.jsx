@@ -10,7 +10,7 @@ export default function Terminal({ code, title = 'Terminal', caption }) {
   const commands = lines.filter((l) => l.startsWith('$ ')).map((l) => l.slice(2)).join('\n')
   return (
     <figure className="my-7">
-      <div className="overflow-hidden rounded-2xl bg-[#1d1e22] shadow-[0_10px_30px_-14px_rgb(0_0_0/0.45)] ring-1 ring-black/10">
+      <div className="overflow-hidden rounded-2xl bg-term shadow-[0_10px_30px_-14px_rgb(0_0_0/0.45)] ring-1 ring-black/10 dark:ring-white/8">
         <div className="flex items-center justify-between py-2 pr-2 pl-4">
           <div className="flex items-center gap-3">
             <span className="flex gap-1.5">

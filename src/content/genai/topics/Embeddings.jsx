@@ -22,41 +22,41 @@ import {
  */
 function VectorSpace() {
   const clusters = [
-    { label: 'Space & sci-fi', color: '#2f6fed', points: [[92, 70], [118, 58], [104, 96], [136, 84], [80, 104]] },
-    { label: 'Romance', color: '#d6402f', points: [[318, 92], [344, 74], [352, 112], [326, 126], [372, 96]] },
-    { label: 'Animated family', color: '#1f8a4c', points: [[196, 222], [224, 208], [238, 240], [206, 252], [260, 224]] },
+    { label: 'Space & sci-fi', color: 'var(--color-blue-solid)', points: [[92, 70], [118, 58], [104, 96], [136, 84], [80, 104]] },
+    { label: 'Romance', color: 'var(--color-rose-solid)', points: [[318, 92], [344, 74], [352, 112], [326, 126], [372, 96]] },
+    { label: 'Animated family', color: 'var(--color-green-solid)', points: [[196, 222], [224, 208], [238, 240], [206, 252], [260, 224]] },
   ]
   const query = [150, 120]
   const nearest = [136, 84]
   return (
     <figure className="my-8">
-      <div className="overflow-hidden rounded-2xl border border-line bg-white p-4 sm:p-6">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface p-4 sm:p-6">
         <svg viewBox="0 0 440 290" className="mx-auto w-full max-w-[560px]" role="img" aria-label="Movies plotted as points; similar genres cluster together and a new movie lands nearest the sci-fi cluster">
           <defs>
             <pattern id="vs-grid" width="22" height="22" patternUnits="userSpaceOnUse">
-              <path d="M22 0H0V22" fill="none" stroke="#efede9" strokeWidth="1" />
+              <path d="M22 0H0V22" fill="none" style={{ stroke: 'var(--color-line)' }} strokeWidth="1" />
             </pattern>
           </defs>
           <rect width="440" height="290" fill="url(#vs-grid)" rx="12" />
           {clusters.map((c) => (
             <g key={c.label}>
               {c.points.map(([x, y], i) => (
-                <circle key={i} cx={x} cy={y} r="6.5" fill={c.color} fillOpacity="0.85" stroke="#fff" strokeWidth="2" />
+                <circle key={i} cx={x} cy={y} r="6.5" fillOpacity="0.85" style={{ fill: c.color, stroke: 'var(--color-surface)' }} strokeWidth="2" />
               ))}
-              <text x={c.points[0][0] - 14} y={c.points[0][1] - 22} fontSize="12" fontWeight="600" fill={c.color} fontFamily="Inter Variable, sans-serif">
+              <text x={c.points[0][0] - 14} y={c.points[0][1] - 22} fontSize="12" fontWeight="600" style={{ fill: c.color }} fontFamily="Inter Variable, sans-serif">
                 {c.label}
               </text>
             </g>
           ))}
-          <line x1={query[0]} y1={query[1]} x2={nearest[0]} y2={nearest[1]} stroke="#1c1c1e" strokeDasharray="4 4" strokeWidth="1.5" />
-          <line x1={query[0]} y1={query[1]} x2="318" y2="92" stroke="#c9c6c0" strokeDasharray="3 5" strokeWidth="1.2" />
-          <line x1={query[0]} y1={query[1]} x2="206" y2="222" stroke="#c9c6c0" strokeDasharray="3 5" strokeWidth="1.2" />
-          <circle cx={query[0]} cy={query[1]} r="9" fill="#fff" stroke="#1c1c1e" strokeWidth="2.5" />
-          <circle cx={query[0]} cy={query[1]} r="3.5" fill="#1c1c1e" />
-          <text x={query[0] + 14} y={query[1] + 22} fontSize="12" fontWeight="600" fill="#1c1c1e" fontFamily="Inter Variable, sans-serif">
+          <line x1={query[0]} y1={query[1]} x2={nearest[0]} y2={nearest[1]} style={{ stroke: 'var(--color-ink)' }} strokeDasharray="4 4" strokeWidth="1.5" />
+          <line x1={query[0]} y1={query[1]} x2="318" y2="92" style={{ stroke: 'var(--color-faint)' }} strokeDasharray="3 5" strokeWidth="1.2" />
+          <line x1={query[0]} y1={query[1]} x2="206" y2="222" style={{ stroke: 'var(--color-faint)' }} strokeDasharray="3 5" strokeWidth="1.2" />
+          <circle cx={query[0]} cy={query[1]} r="9" style={{ fill: 'var(--color-surface)', stroke: 'var(--color-ink)' }} strokeWidth="2.5" />
+          <circle cx={query[0]} cy={query[1]} r="3.5" style={{ fill: 'var(--color-ink)' }} />
+          <text x={query[0] + 14} y={query[1] + 22} fontSize="12" fontWeight="600" style={{ fill: 'var(--color-ink)' }} fontFamily="Inter Variable, sans-serif">
             New movie
           </text>
-          <text x={query[0] + 14} y={query[1] + 37} fontSize="11" fill="#6e6e73" fontFamily="Inter Variable, sans-serif">
+          <text x={query[0] + 14} y={query[1] + 37} fontSize="11" style={{ fill: 'var(--color-muted)' }} fontFamily="Inter Variable, sans-serif">
             nearest → recommend sci-fi
           </text>
         </svg>

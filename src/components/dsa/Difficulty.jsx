@@ -1,7 +1,7 @@
 const STYLES = {
-  Easy: 'bg-[#e4f4ea] text-[#17683a] ring-[#cbe7d5]',
-  Medium: 'bg-[#fdf1d8] text-[#8f5a04] ring-[#f3dfb2]',
-  Hard: 'bg-[#fde6e3] text-[#a8301f] ring-[#f6d0ca]',
+  Easy: 'bg-green-chip text-green-ink ring-green-line',
+  Medium: 'bg-amber-chip text-amber-ink ring-amber-line',
+  Hard: 'bg-rose-chip text-rose-ink ring-rose-line',
 }
 
 /** Folder colour per difficulty (see FolderIcon palettes). */

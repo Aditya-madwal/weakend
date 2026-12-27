@@ -7,11 +7,11 @@ import { prettyStamp, youtubeAt, youtubeThumb } from '@/lib/youtube'
 export function KeyTakeaways({ items = [], title = 'Key takeaways' }) {
   return (
     <Section title={title} id="key-takeaways">
-      <div className="mt-6 rounded-2xl border border-[#cfe8d8] bg-gradient-to-b from-[#f3faf6] to-white p-5 sm:p-6">
+      <div className="mt-6 rounded-2xl border border-green-line bg-gradient-to-b from-green-soft to-surface p-5 sm:p-6">
         <ul className="!m-0 space-y-3 !pl-0">
           {items.map((item, i) => (
             <li key={i} className="flex gap-3 !pl-0 text-[15.5px] leading-relaxed before:!hidden">
-              <CheckCircle2 className="mt-[3px] size-[18px] shrink-0 text-[#1f8a4c]" />
+              <CheckCircle2 className="mt-[3px] size-[18px] shrink-0 text-green-solid" />
               <span>{item}</span>
             </li>
           ))}
@@ -34,11 +34,11 @@ export function VideoMoment({ at, children }) {
       data-plain
       data-noindex
       title={`Watch from ${prettyStamp(at)}`}
-      className="mx-0.5 inline-flex translate-y-[-1px] items-center gap-1 rounded-full border border-[#f3d2d0] bg-[#fff5f4] py-px pr-2 pl-1 align-middle font-sans text-[12px] font-medium text-[#c0362c] no-underline transition hover:border-[#eab3af] hover:bg-[#ffecea]"
+      className="mx-0.5 inline-flex translate-y-[-1px] items-center gap-1 rounded-full border border-rose-line bg-rose-soft py-px pr-2 pl-1 align-middle font-sans text-[12px] font-medium text-rose-solid no-underline transition hover:border-rose-line hover:bg-rose-chip"
     >
       <CirclePlay className="size-3.5" />
       <span className="tabular-nums">{prettyStamp(at)}</span>
-      {children && <span className="text-[#9d2c24]">· {children}</span>}
+      {children && <span className="text-rose-ink">· {children}</span>}
     </a>
   )
 }
@@ -61,7 +61,7 @@ export function References({ items = [], includeVideo = true }) {
           target="_blank"
           rel="noreferrer"
           data-plain
-          className="group mt-6 flex flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-white p-3 transition hover:border-line-strong hover:shadow-[0_10px_30px_-18px_rgb(0_0_0/0.25)] sm:flex-row sm:items-center"
+          className="group mt-6 flex flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-3 transition hover:border-line-strong hover:shadow-[0_10px_30px_-18px_rgb(0_0_0/0.25)] sm:flex-row sm:items-center"
         >
           <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-sunken sm:w-52">
             <img src={youtubeThumb(video.id)} alt="" loading="lazy" className="size-full object-cover" />
@@ -70,7 +70,7 @@ export function References({ items = [], includeVideo = true }) {
             </span>
           </div>
           <div className="min-w-0 px-1 pb-1 sm:py-1">
-            <p className="!m-0 text-[11px] font-semibold tracking-[0.14em] text-[#c0362c] uppercase">Primary source · Video</p>
+            <p className="!m-0 text-[11px] font-semibold tracking-[0.14em] text-rose-solid uppercase">Primary source · Video</p>
             <p className="!mt-1 !mb-1 leading-snug font-semibold text-ink">{video.title}</p>
             <p className="!m-0 text-[13.5px] text-muted">
               {video.channel}
@@ -94,7 +94,7 @@ export function References({ items = [], includeVideo = true }) {
                 target="_blank"
                 rel="noreferrer"
                 data-plain
-                className="group flex gap-3.5 rounded-2xl border border-line bg-white px-4 py-3.5 transition hover:border-line-strong hover:bg-[#fdfcfb]"
+                className="group flex gap-3.5 rounded-2xl border border-line bg-surface px-4 py-3.5 transition hover:border-line-strong hover:bg-subtle"
               >
                 <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-sunken text-muted group-hover:text-ink">
                   <Icon className="size-4" />

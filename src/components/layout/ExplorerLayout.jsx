@@ -3,6 +3,7 @@ import { Library, Clock } from 'lucide-react'
 import { subjects, subjectPath } from '@/content/registry'
 import FolderIcon from '../folders/FolderIcon'
 import Navbar from './Navbar'
+import BookmarksSidebar from '../bookmarks/BookmarksSidebar'
 
 function SidebarLink({ to, end, children }) {
   return (
@@ -10,7 +11,7 @@ function SidebarLink({ to, end, children }) {
       to={to}
       end={end}
       className={({ isActive }) =>
-        `flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13.5px] transition-colors ${isActive ? 'bg-[rgb(0_0_0/0.06)] font-medium text-ink' : 'text-ink-2 hover:bg-[rgb(0_0_0/0.04)]'}`
+        `flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-[13.5px] transition-colors ${isActive ? 'bg-ink/6 font-medium text-ink' : 'text-ink-2 hover:bg-ink/4'}`
       }
     >
       {children}
@@ -39,7 +40,8 @@ export default function ExplorerLayout({ children }) {
               </SidebarLink>
             ))}
           </nav>
-          <div className="mt-auto rounded-xl border border-line bg-white/50 p-3 text-[12px] leading-relaxed text-muted">
+          <BookmarksSidebar />
+          <div className="mt-auto shrink-0 rounded-xl border border-line bg-surface/50 p-3 text-[12px] leading-relaxed text-muted">
             <p className="flex items-center gap-1.5 font-medium text-ink-2">
               <Clock className="size-3.5" /> {subjects.reduce((n, s) => n + s.topics.reduce((m, t) => m + (t.readingTime || 0), 0), 0)} min of notes ·{' '}
             {subjects.reduce((n, s) => n + s.topics.reduce((m, t) => m + (t.items?.length || 0), 0), 0)} questions
@@ -57,11 +59,11 @@ export default function ExplorerLayout({ children }) {
 export function FinderWindow({ title, icon, toolbar, status, children }) {
   return (
     <section className="animate-fade-in overflow-hidden rounded-2xl bg-surface shadow-window">
-      <div className="flex min-h-14 flex-wrap items-center gap-3 border-b border-line bg-gradient-to-b from-white to-[#fbfaf9] px-4 py-2.5 sm:px-5">
+      <div className="flex min-h-14 flex-wrap items-center gap-3 border-b border-line bg-gradient-to-b from-surface to-subtle px-4 py-2.5 sm:px-5">
         <div className="hidden gap-1.5 pr-2 sm:flex" aria-hidden>
-          <span className="size-3 rounded-full border border-black/5 bg-[#e8e6e2]" />
-          <span className="size-3 rounded-full border border-black/5 bg-[#e8e6e2]" />
-          <span className="size-3 rounded-full border border-black/5 bg-[#e8e6e2]" />
+          <span className="size-3 rounded-full border border-black/5 bg-line-strong" />
+          <span className="size-3 rounded-full border border-black/5 bg-line-strong" />
+          <span className="size-3 rounded-full border border-black/5 bg-line-strong" />
         </div>
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {icon}
@@ -71,7 +73,7 @@ export function FinderWindow({ title, icon, toolbar, status, children }) {
       </div>
       <div className="min-h-[420px] p-3 sm:p-5">{children}</div>
       {status && (
-        <div className="border-t border-line bg-[#fbfaf9] px-5 py-2 text-center text-[12px] text-faint tabular-nums">{status}</div>
+        <div className="border-t border-line bg-subtle px-5 py-2 text-center text-[12px] text-faint tabular-nums">{status}</div>
       )}
     </section>
   )

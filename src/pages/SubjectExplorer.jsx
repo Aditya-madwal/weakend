@@ -13,7 +13,7 @@ import NotFound from './NotFound'
 
 function SourceStrip({ source }) {
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-line bg-[#fbfaf9] p-2.5 sm:flex-nowrap">
+    <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-line bg-subtle p-2.5 sm:flex-nowrap">
       <a href={source.url} target="_blank" rel="noreferrer" className="group relative aspect-video w-24 shrink-0 overflow-hidden rounded-lg bg-sunken sm:w-32">
         <img src={youtubeThumb(source.id)} alt="" className="size-full object-cover" loading="lazy" />
         <span className="absolute inset-0 grid place-items-center bg-black/10 transition group-hover:bg-black/25">
@@ -32,11 +32,11 @@ function SourceStrip({ source }) {
       </div>
       <div className="flex w-full shrink-0 gap-2 px-1 pb-1 sm:w-auto sm:pb-0">
         {source.code && (
-          <a href={source.code} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-[12.5px] font-medium text-ink-2 transition hover:border-line-strong">
+          <a href={source.code} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[12.5px] font-medium text-ink-2 transition hover:border-line-strong">
             <Code2 className="size-3.5" /> Code
           </a>
         )}
-        <a href={source.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-[12.5px] font-medium text-ink-2 transition hover:border-line-strong">
+        <a href={source.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[12.5px] font-medium text-ink-2 transition hover:border-line-strong">
           <ExternalLink className="size-3.5" /> Watch
         </a>
       </div>
